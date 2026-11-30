@@ -3,3 +3,4 @@ INFO tracts in region: 5733
 INFO starting USGS NLCD land cover (peak memory so far 388 MB)
 INFO finished USGS NLCD land cover (peak memory 563 MB)
 INFO starting Roads and trails (peak memory so far 563 MB)
+INFO DOT roads: 73098 segments in 158s
