@@ -153,3 +153,43 @@ INFO finished USGS 3DEP elevation (peak memory 1345 MB)
 INFO starting USGS 3DEP 1 m lidar (spot check) (peak memory so far 1345 MB)
 INFO finished USGS 3DEP 1 m lidar (spot check) (peak memory 1345 MB)
 INFO starting Open-Meteo historical weather (peak memory so far 1345 MB)
+ERROR Open-Meteo historical weather failed: Open-Meteo historical weather: gave up after 3 attempts (HTTP 429)
+Traceback (most recent call last):
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/analyses.py", line 73, in guarded
+    fn(ctx)
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/analyses.py", line 440, in run_wind_history
+    hist = windhistory.history(ctx.session, pts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/windhistory.py", line 114, in history
+    "points": {key: fetch_point(session, lat, lon, start, end) for key, lat, lon in points},
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/windhistory.py", line 83, in fetch_point
+    doc = get_json(
+          ^^^^^^^^^
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/http.py", line 133, in get_json
+    raise SourceError(source, f"gave up after {retries} attempts ({last_err})")
+deerscout.http.SourceError: Open-Meteo historical weather: gave up after 3 attempts (HTTP 429)
+
+INFO wrote properties.geojson (2425.2 KB)
+INFO wrote blocks.geojson (119.1 KB)
+INFO wrote spots.geojson (52.8 KB)
+INFO wrote catalog.json (18595.3 KB)
+INFO wrote regulations.json (6.9 KB)
+INFO wrote parking.geojson (0.0 KB)
+INFO wrote zones.geojson (6.0 KB)
+INFO wrote manifest.json (6.5 KB)
+WARNING OpenStreetMap logging roads unavailable; access may be underestimated in big woods.
+WARNING Historical wind unavailable this run.
+{
+  "tracts": 5733,
+  "properties": 3826,
+  "units": 3897,
+  "blocks": 81,
+  "spots": 266,
+  "access_status": {
+    "unknown": 3422,
+    "prohibited": 306,
+    "verified": 98
+  },
+  "total_acres": 372804
+}
