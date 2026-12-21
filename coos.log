@@ -108,3 +108,43 @@ ERROR terrain tile at (1912000.0, 2728000.0) skipped: elevation tile is mostly e
 INFO terrain tile 91: 7 units, 13 features (download 0s, analysis 0s, peak memory 897 MB)
 INFO finished USGS 3DEP elevation (peak memory 897 MB)
 INFO starting USGS 3DEP 1 m lidar (spot check) (peak memory so far 897 MB)
+INFO finished USGS 3DEP 1 m lidar (spot check) (peak memory 963 MB)
+INFO starting Open-Meteo historical weather (peak memory so far 963 MB)
+ERROR Open-Meteo historical weather failed: Open-Meteo historical weather: HTTP 400 for https://archive-api.open-meteo.com/v1/archive
+Traceback (most recent call last):
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/analyses.py", line 73, in guarded
+    fn(ctx)
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/analyses.py", line 440, in run_wind_history
+    hist = windhistory.history(ctx.session, pts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/windhistory.py", line 114, in history
+    "points": {key: fetch_point(session, lat, lon, start, end) for key, lat, lon in points},
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/windhistory.py", line 83, in fetch_point
+    doc = get_json(
+          ^^^^^^^^^
+  File "/home/runner/work/deer-hunter/deer-hunter/pipeline/deerscout/http.py", line 120, in get_json
+    raise SourceError(source, f"HTTP {status} for {url}")
+deerscout.http.SourceError: Open-Meteo historical weather: HTTP 400 for https://archive-api.open-meteo.com/v1/archive
+
+INFO wrote properties.geojson (442.2 KB)
+INFO wrote blocks.geojson (392.9 KB)
+INFO wrote spots.geojson (229.5 KB)
+INFO wrote catalog.json (4693.1 KB)
+INFO wrote regulations.json (6.9 KB)
+INFO wrote parking.geojson (0.5 KB)
+INFO wrote manifest.json (3.6 KB)
+WARNING Historical wind unavailable this run.
+{
+  "tracts": 719,
+  "properties": 297,
+  "units": 1008,
+  "blocks": 733,
+  "spots": 1074,
+  "access_status": {
+    "unknown": 228,
+    "verified": 52,
+    "prohibited": 17
+  },
+  "total_acres": 670473
+}
